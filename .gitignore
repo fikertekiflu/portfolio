@@ -28,3 +28,4 @@ yarn-error.log*
 
 # temporary files
 repos_summary.json
+*.tsbuildinfo

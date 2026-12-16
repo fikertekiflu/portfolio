@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { PERSONAL_INFO } from '@/data/portfolioData';
-import { Mail, Phone, Copy, Check, Send, MessageSquare, Sparkles, MapPin } from 'lucide-react';
+import { Mail, Phone, Copy, Check, Send, MapPin, ArrowUpRight } from 'lucide-react';
 import GithubIcon from '@/components/icons/GithubIcon';
 import confetti from 'canvas-confetti';
 
@@ -35,240 +35,242 @@ export default function Contact() {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
-    // Trigger celebratory confetti
     try {
       confetti({
-        particleCount: 100,
-        spread: 70,
-        origin: { y: 0.6 },
-        colors: ['#00ff88', '#10b981', '#38bdf8', '#ffffff'],
+        particleCount: 90,
+        spread: 68,
+        origin: { y: 0.62 },
+        colors: ['#1B5E4B', '#C95B3C', '#D9A05B', '#2B5978'],
       });
-    } catch (err) {
-      console.log('Confetti error:', err);
+    } catch {
+      // Ignore confetti errors in restricted environments
     }
 
     setFormSubmitted(true);
   };
 
   return (
-    <section id="contact" style={{ padding: '6rem 0', position: 'relative' }}>
+    <section id="contact" className="section-wrap">
       <div className="container">
-        {/* Section Header */}
         <div className="section-header">
-          <div className="section-label">
-            <span>// 05. REACH OUT</span>
+          <div className="section-eyebrow">
+            <span className="section-eyebrow-num">05</span>
+            <span className="section-eyebrow-line" />
+            <span>Get in Touch</span>
           </div>
           <h2 className="section-title">
-            Let&apos;s build <span className="accent">together.</span>
+            Let&apos;s build <em>something lasting.</em>
           </h2>
           <p className="section-desc">
-            Have an innovative SaaS concept, enterprise platform, or software engineering position? Let&apos;s discuss how we can create something impactful.
+            Looking for a full-stack engineer for your team, or planning a SaaS or fintech product? Reach out directly or send a note below.
           </p>
         </div>
 
-        {/* Contact Layout Grid */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '2.5rem',
-            alignItems: 'start',
-          }}
-        >
-          {/* Left Column: Direct Info Card */}
-          <div
-            className="glass-card reveal-fade-left"
-            style={{
-              padding: '2.5rem',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '1.75rem',
-              border: '1px solid rgba(0, 255, 136, 0.25)',
-              boxShadow: '0 20px 40px rgba(0,0,0,0.6)',
-            }}
-          >
-            <div>
-              <div className="badge" style={{ marginBottom: '1rem' }}>
-                <span className="badge-pulse-dot" />
-                <span>OPEN TO OPPORTUNITIES</span>
-              </div>
-              <h3 style={{ fontSize: '1.75rem', color: '#fff', marginBottom: '0.65rem' }}>
-                Direct Contact
-              </h3>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6 }}>
-                Based in Ethiopia, available for global remote roles, contracts, and full-time software engineering engagements.
-              </p>
-            </div>
-
-            {/* Email quick copy box */}
-            <div
-              style={{
-                background: 'rgba(0, 255, 136, 0.05)',
-                border: '1px solid rgba(0, 255, 136, 0.2)',
-                borderRadius: '12px',
-                padding: '1.1rem 1.25rem',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '1rem',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', overflow: 'hidden' }}>
-                <div
+        <div className="contact-grid reveal">
+          {/* Left Column: Direct Coordinates */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+            <div className="studio-card" style={{ padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+              <div>
+                <div className="status-pill" style={{ marginBottom: '1rem' }}>
+                  <span className="status-dot" />
+                  <span>Open to Full-Time &amp; Contract Roles</span>
+                </div>
+                <h3
                   style={{
-                    width: '36px',
-                    height: '36px',
-                    borderRadius: '8px',
-                    background: 'rgba(0, 255, 136, 0.15)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: 'var(--accent-primary)',
-                    flexShrink: 0,
+                    fontFamily: 'var(--font-display)',
+                    fontSize: '1.6rem',
+                    fontWeight: 500,
+                    color: 'var(--ink-primary)',
+                    marginBottom: '0.45rem',
                   }}
                 >
-                  <Mail size={18} />
-                </div>
-                <div style={{ overflow: 'hidden' }}>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
-                    EMAIL ADDRESS
-                  </div>
+                  Direct Contact
+                </h3>
+                <p style={{ color: 'var(--ink-secondary)', fontSize: '0.92rem', lineHeight: 1.65 }}>
+                  Based in Ethiopia and collaborating smoothly across global remote time zones.
+                </p>
+              </div>
+
+              {/* Email Box */}
+              <div
+                style={{
+                  background: 'var(--bg-canvas)',
+                  border: '1px solid var(--border-hairline)',
+                  borderRadius: '14px',
+                  padding: '1rem 1.1rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.75rem',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', minWidth: 0 }}>
                   <div
                     style={{
-                      fontSize: '0.95rem',
-                      fontWeight: 600,
-                      color: '#fff',
-                      fontFamily: 'var(--font-mono)',
-                      textOverflow: 'ellipsis',
-                      overflow: 'hidden',
-                      whiteSpace: 'nowrap',
+                      width: '38px',
+                      height: '38px',
+                      borderRadius: '10px',
+                      background: 'var(--accent-soft)',
+                      color: 'var(--accent-primary)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
                     }}
                   >
-                    {PERSONAL_INFO.email}
+                    <Mail size={17} />
+                  </div>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontSize: '0.68rem', fontFamily: 'var(--font-code)', color: 'var(--ink-muted)' }}>
+                      EMAIL
+                    </div>
+                    <div
+                      style={{
+                        fontSize: '0.9rem',
+                        fontWeight: 600,
+                        color: 'var(--ink-primary)',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      {PERSONAL_INFO.email}
+                    </div>
                   </div>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="btn-secondary"
+                  style={{
+                    padding: '0.42rem 0.8rem',
+                    fontSize: '0.76rem',
+                    flexShrink: 0,
+                    borderColor: emailCopied ? 'var(--accent-primary)' : undefined,
+                    color: emailCopied ? 'var(--accent-primary)' : undefined,
+                  }}
+                >
+                  {emailCopied ? <Check size={13} /> : <Copy size={13} />}
+                  <span>{emailCopied ? 'Copied' : 'Copy'}</span>
+                </button>
               </div>
 
-              <button
-                onClick={copyEmail}
-                className="btn-secondary"
+              {/* Phone Box */}
+              <div
                 style={{
-                  padding: '0.45rem 0.85rem',
-                  fontSize: '0.78rem',
-                  flexShrink: 0,
-                  borderColor: emailCopied ? 'var(--accent-primary)' : 'var(--border-subtle)',
-                  color: emailCopied ? 'var(--accent-primary)' : '#fff',
+                  background: 'var(--bg-canvas)',
+                  border: '1px solid var(--border-hairline)',
+                  borderRadius: '14px',
+                  padding: '1rem 1.1rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.75rem',
                 }}
               >
-                {emailCopied ? <Check size={14} /> : <Copy size={14} />}
-                <span>{emailCopied ? 'Copied' : 'Copy'}</span>
-              </button>
-            </div>
-
-            {/* Direct Phone & WhatsApp card */}
-            <div
-              style={{
-                background: 'rgba(56, 189, 248, 0.05)',
-                border: '1px solid rgba(56, 189, 248, 0.22)',
-                borderRadius: '12px',
-                padding: '1.1rem 1.25rem',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '1rem',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', overflow: 'hidden' }}>
-                <a
-                  href={`tel:${PERSONAL_INFO.phone || '+251993817650'}`}
-                  style={{
-                    width: '36px',
-                    height: '36px',
-                    borderRadius: '8px',
-                    background: 'rgba(56, 189, 248, 0.15)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#38bdf8',
-                    flexShrink: 0,
-                  }}
-                  title="Call directly"
-                >
-                  <Phone size={18} />
-                </a>
-                <div style={{ overflow: 'hidden' }}>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
-                    PHONE / WHATSAPP / TELEGRAM
-                  </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', minWidth: 0 }}>
                   <a
-                    href={`tel:${PERSONAL_INFO.phone || '+251993817650'}`}
+                    href={`tel:${PERSONAL_INFO.phone}`}
+                    title="Call directly"
                     style={{
-                      fontSize: '0.95rem',
-                      fontWeight: 600,
-                      color: '#fff',
-                      fontFamily: 'var(--font-mono)',
-                      display: 'block',
-                      textDecoration: 'none',
+                      width: '38px',
+                      height: '38px',
+                      borderRadius: '10px',
+                      background: 'var(--accent-warm-soft)',
+                      color: 'var(--accent-warm)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
                     }}
                   >
-                    {PERSONAL_INFO.phone || '+251993817650'}
+                    <Phone size={17} />
+                  </a>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontSize: '0.68rem', fontFamily: 'var(--font-code)', color: 'var(--ink-muted)' }}>
+                      PHONE / WHATSAPP / TELEGRAM
+                    </div>
+                    <a
+                      href={`tel:${PERSONAL_INFO.phone}`}
+                      style={{
+                        fontSize: '0.9rem',
+                        fontWeight: 600,
+                        color: 'var(--ink-primary)',
+                        display: 'block',
+                      }}
+                    >
+                      {PERSONAL_INFO.phone}
+                    </a>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={copyPhone}
+                  className="btn-secondary"
+                  style={{
+                    padding: '0.42rem 0.8rem',
+                    fontSize: '0.76rem',
+                    flexShrink: 0,
+                    borderColor: phoneCopied ? 'var(--accent-primary)' : undefined,
+                    color: phoneCopied ? 'var(--accent-primary)' : undefined,
+                  }}
+                >
+                  {phoneCopied ? <Check size={13} /> : <Copy size={13} />}
+                  <span>{phoneCopied ? 'Copied' : 'Copy'}</span>
+                </button>
+              </div>
+
+              {/* Location & GitHub */}
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.7rem',
+                  paddingTop: '1rem',
+                  borderTop: '1px solid var(--border-hairline)',
+                  fontSize: '0.88rem',
+                  color: 'var(--ink-secondary)',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                  <MapPin size={16} style={{ color: 'var(--accent-warm)' }} />
+                  <span>{PERSONAL_INFO.location}</span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                  <GithubIcon size={16} style={{ color: 'var(--ink-primary)' }} />
+                  <a
+                    href={PERSONAL_INFO.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      color: 'var(--ink-primary)',
+                      fontWeight: 600,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.25rem',
+                    }}
+                  >
+                    <span>github.com/fikertekiflu</span>
+                    <ArrowUpRight size={14} style={{ color: 'var(--ink-muted)' }} />
                   </a>
                 </div>
-              </div>
-
-              <button
-                onClick={copyPhone}
-                className="btn-secondary"
-                style={{
-                  padding: '0.45rem 0.85rem',
-                  fontSize: '0.78rem',
-                  flexShrink: 0,
-                  borderColor: phoneCopied ? '#38bdf8' : 'var(--border-subtle)',
-                  color: phoneCopied ? '#38bdf8' : '#fff',
-                }}
-              >
-                {phoneCopied ? <Check size={14} /> : <Copy size={14} />}
-                <span>{phoneCopied ? 'Copied' : 'Copy'}</span>
-              </button>
-            </div>
-
-            {/* Quick coordinates */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', paddingTop: '0.5rem', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-                <MapPin size={17} style={{ color: 'var(--accent-primary)' }} />
-                <span>{PERSONAL_INFO.location}</span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-                <GithubIcon size={17} style={{ color: 'var(--accent-primary)' }} />
-                <a
-                  href={PERSONAL_INFO.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ color: '#fff', textDecoration: 'underline', textUnderlineOffset: '3px' }}
-                >
-                  github.com/fikertekiflu
-                </a>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Interactive Contact Form */}
-          <div
-            className="glass-card reveal-fade-right"
-            style={{
-              padding: '2.5rem',
-              border: '1px solid rgba(255,255,255,0.08)',
-            }}
-          >
+          {/* Right Column: Studio Inquiry Form */}
+          <div className="studio-card" style={{ padding: 'clamp(1.75rem, 3vw, 2.5rem)' }}>
             {formSubmitted ? (
               <div style={{ textAlign: 'center', padding: '2.5rem 1rem' }}>
                 <div
                   style={{
-                    width: '60px',
-                    height: '60px',
+                    width: '56px',
+                    height: '56px',
                     borderRadius: '50%',
-                    background: 'rgba(0, 255, 136, 0.15)',
-                    border: '1px solid var(--accent-primary)',
+                    background: 'var(--accent-soft)',
+                    border: '1px solid var(--accent-border)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -276,103 +278,115 @@ export default function Contact() {
                     margin: '0 auto 1.25rem',
                   }}
                 >
-                  <Check size={30} />
+                  <Check size={26} />
                 </div>
-                <h3 style={{ fontSize: '1.6rem', color: '#fff', marginBottom: '0.5rem' }}>
-                  Message Transmitted!
+                <h3
+                  style={{
+                    fontFamily: 'var(--font-display)',
+                    fontSize: '1.7rem',
+                    fontWeight: 500,
+                    color: 'var(--ink-primary)',
+                    marginBottom: '0.5rem',
+                  }}
+                >
+                  Message Received
                 </h3>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', maxWidth: '380px', margin: '0 auto 1.75rem' }}>
-                  Thank you for reaching out, {formData.name}. Fikerte has received your inquiry and will reply to <span style={{ color: 'var(--accent-primary)' }}>{formData.email}</span> shortly.
+                <p
+                  style={{
+                    color: 'var(--ink-secondary)',
+                    fontSize: '0.94rem',
+                    maxWidth: '380px',
+                    margin: '0 auto 1.75rem',
+                    lineHeight: 1.65,
+                  }}
+                >
+                  Thank you for reaching out, {formData.name}. I&apos;ll follow up at{' '}
+                  <strong style={{ color: 'var(--accent-primary)' }}>{formData.email}</strong> shortly.
                 </p>
                 <button
+                  type="button"
                   onClick={() => {
                     setFormSubmitted(false);
-                    setFormData({ name: '', email: '', projectType: 'Full-Stack Web App', message: '' });
+                    setFormData({
+                      name: '',
+                      email: '',
+                      projectType: 'Full-Stack Web App',
+                      message: '',
+                    });
                   }}
                   className="btn-secondary"
                 >
-                  Send another message
+                  Send another note
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                <h3 style={{ fontSize: '1.5rem', color: '#fff', marginBottom: '0.25rem' }}>
-                  Send a Message
-                </h3>
+              <form
+                onSubmit={handleSubmit}
+                style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}
+              >
+                <div>
+                  <h3
+                    style={{
+                      fontFamily: 'var(--font-display)',
+                      fontSize: '1.55rem',
+                      fontWeight: 500,
+                      color: 'var(--ink-primary)',
+                    }}
+                  >
+                    Send a Note
+                  </h3>
+                  <p style={{ fontSize: '0.86rem', color: 'var(--ink-muted)', marginTop: '0.2rem' }}>
+                    Tell me a bit about your role, product idea, or timeline.
+                  </p>
+                </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', marginBottom: '0.45rem' }}>
-                    YOUR NAME
+                  <label htmlFor="contact-name" className="field-label">
+                    Your Name
                   </label>
                   <input
+                    id="contact-name"
+                    name="name"
                     type="text"
                     required
                     placeholder="Jane Doe"
+                    autoComplete="name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    style={{
-                      width: '100%',
-                      padding: '0.75rem 1rem',
-                      background: 'rgba(255,255,255,0.03)',
-                      border: '1px solid rgba(255,255,255,0.1)',
-                      borderRadius: '8px',
-                      color: '#fff',
-                      fontSize: '0.9rem',
-                      fontFamily: 'inherit',
-                      outline: 'none',
-                    }}
-                    onFocus={(e) => (e.target.style.borderColor = 'var(--accent-primary)')}
-                    onBlur={(e) => (e.target.style.borderColor = 'rgba(255,255,255,0.1)')}
+                    className="field-input"
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', marginBottom: '0.45rem' }}>
-                    YOUR EMAIL
+                  <label htmlFor="contact-email" className="field-label">
+                    Your Email
                   </label>
                   <input
+                    id="contact-email"
+                    name="email"
                     type="email"
                     required
                     placeholder="jane@company.com"
+                    autoComplete="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    style={{
-                      width: '100%',
-                      padding: '0.75rem 1rem',
-                      background: 'rgba(255,255,255,0.03)',
-                      border: '1px solid rgba(255,255,255,0.1)',
-                      borderRadius: '8px',
-                      color: '#fff',
-                      fontSize: '0.9rem',
-                      fontFamily: 'inherit',
-                      outline: 'none',
-                    }}
-                    onFocus={(e) => (e.target.style.borderColor = 'var(--accent-primary)')}
-                    onBlur={(e) => (e.target.style.borderColor = 'rgba(255,255,255,0.1)')}
+                    className="field-input"
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', marginBottom: '0.45rem' }}>
-                    PROJECT / INQUIRY TYPE
+                  <label htmlFor="contact-type" className="field-label">
+                    Inquiry Type
                   </label>
                   <select
+                    id="contact-type"
+                    name="projectType"
                     value={formData.projectType}
                     onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                    style={{
-                      width: '100%',
-                      padding: '0.75rem 1rem',
-                      background: '#0d1117',
-                      border: '1px solid rgba(255,255,255,0.1)',
-                      borderRadius: '8px',
-                      color: '#fff',
-                      fontSize: '0.9rem',
-                      fontFamily: 'inherit',
-                      outline: 'none',
-                    }}
+                    className="field-input"
                   >
                     <option value="Full-Stack Web App">Full-Stack Web App / SaaS</option>
-                    <option value="Backend & Microservices">Backend & Microservices (Go / Node.js)</option>
+                    <option value="Backend & Microservices">Backend &amp; Microservices (Go / Node.js)</option>
                     <option value="Full-Time Role">Full-Time Software Engineer Role</option>
                     <option value="Consulting / Freelance">Consulting / Freelance</option>
                     <option value="Open Source Collaboration">Open Source Collaboration</option>
@@ -380,35 +394,25 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', marginBottom: '0.45rem' }}>
-                    YOUR MESSAGE
+                  <label htmlFor="contact-message" className="field-label">
+                    Message
                   </label>
                   <textarea
+                    id="contact-message"
+                    name="message"
                     required
                     rows={4}
-                    placeholder="Tell me about your goals, tech stack, and timeline..."
+                    placeholder="Share your goals, tech stack, and rough timeline..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    style={{
-                      width: '100%',
-                      padding: '0.75rem 1rem',
-                      background: 'rgba(255,255,255,0.03)',
-                      border: '1px solid rgba(255,255,255,0.1)',
-                      borderRadius: '8px',
-                      color: '#fff',
-                      fontSize: '0.9rem',
-                      fontFamily: 'inherit',
-                      outline: 'none',
-                      resize: 'vertical',
-                    }}
-                    onFocus={(e) => (e.target.style.borderColor = 'var(--accent-primary)')}
-                    onBlur={(e) => (e.target.style.borderColor = 'rgba(255,255,255,0.1)')}
+                    className="field-input"
+                    style={{ resize: 'vertical' }}
                   />
                 </div>
 
-                <button type="submit" className="btn-primary" style={{ width: '100%', marginTop: '0.5rem' }}>
+                <button type="submit" className="btn-primary" style={{ width: '100%', marginTop: '0.25rem' }}>
                   <span>Send Message</span>
-                  <Send size={16} />
+                  <Send size={15} />
                 </button>
               </form>
             )}

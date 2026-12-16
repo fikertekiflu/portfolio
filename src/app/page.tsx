@@ -1,11 +1,10 @@
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
-import StatsStrip from '@/components/StatsStrip';
-import Projects from '@/components/Projects';
+import About from '@/components/About';
 import Skills from '@/components/Skills';
-import InteractiveTerminal from '@/components/InteractiveTerminal';
+import Projects from '@/components/Projects';
 import Experience from '@/components/Experience';
-import Contact from '@/components/Contact';
+import Gallery from '@/components/Gallery';
 import Footer from '@/components/Footer';
 import ScrollObserver from '@/components/ScrollObserver';
 
@@ -15,12 +14,11 @@ export default function Home() {
       <ScrollObserver />
       <Navbar />
       <Hero />
-      <StatsStrip />
-      <Projects />
+      <About />
       <Skills />
-      <InteractiveTerminal />
+      <Projects />
       <Experience />
-      <Contact />
+      <Gallery />
       <Footer />
     </main>
   );

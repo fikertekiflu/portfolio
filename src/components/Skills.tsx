@@ -1,131 +1,48 @@
 'use client';
 
 import React from 'react';
-import { SKILL_CATEGORIES } from '@/data/portfolioData';
-import { Layout, Server, Database, Terminal, CheckCircle } from 'lucide-react';
+
+const SERVICE_PILLS: { label: string; rot: string; dark?: boolean }[] = [
+  { label: 'Full-Stack Web', rot: '-8deg' },
+  { label: 'Next.js & React', rot: '5deg' },
+  { label: 'TypeScript', rot: '-14deg', dark: true },
+  { label: 'Go Concurrency', rot: '4deg' },
+  { label: 'NestJS & Node.js', rot: '-6deg', dark: true },
+  { label: 'Fintech & Escrow', rot: '7deg' },
+  { label: 'SaaS Architecture', rot: '-11deg', dark: true },
+  { label: 'PostgreSQL & Redis', rot: '3deg' },
+  { label: 'Cloud & CI/CD', rot: '-4deg' },
+];
 
 export default function Skills() {
-  const getIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'Layout':
-        return <Layout size={22} style={{ color: 'var(--accent-primary)' }} />;
-      case 'Server':
-        return <Server size={22} style={{ color: '#38bdf8' }} />;
-      case 'Database':
-        return <Database size={22} style={{ color: '#a78bfa' }} />;
-      case 'Terminal':
-      default:
-        return <Terminal size={22} style={{ color: '#f59e0b' }} />;
-    }
-  };
-
   return (
-    <section id="skills" style={{ padding: '6rem 0', position: 'relative' }}>
-      <div className="container">
-        {/* Section Header */}
-        <div className="section-header">
-          <div className="section-label">
-            <span>// 02. TECHNICAL COMPETENCY</span>
-          </div>
-          <h2 className="section-title">
-            Skills & <span className="accent">Tech Stack.</span>
+    <section id="service" className="art-section">
+      <div className="art-container">
+        <div className="reveal">
+          <h2 className="art-h2" style={{ maxWidth: '820px', marginBottom: '48px' }}>
+            I transform ideas into resilient systems that leave a lasting impact.
           </h2>
-          <p className="section-desc">
-            Full-stack engineering capabilities honed through professional experience at Matrix Technology, freelance fintech architectures, and intensive ALX backend systems specialization.
-          </p>
-        </div>
 
-        {/* Categories Grid */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '1.75rem',
-          }}
-        >
-          {SKILL_CATEGORIES.map((category, idx) => (
-            <div
-              key={idx}
-              className="glass-card reveal-scale-up"
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '1.25rem',
-                border: '1px solid rgba(255,255,255,0.07)',
-                transitionDelay: `${idx * 0.12}s`,
-              }}
-            >
-              {/* Header */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-                <div
-                  style={{
-                    width: '42px',
-                    height: '42px',
-                    borderRadius: '12px',
-                    background: 'rgba(255,255,255,0.04)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                  }}
+          {/* Oversized Terracotta Accent Showcase Card + Tilted Pill Pile */}
+          <div className="art-service-card">
+            <p className="art-service-copy">
+              Every product starts with clear architecture. From type-safe frontend interfaces and
+              scalable REST APIs to relational schemas, caching queues, and cloud deployments, I
+              cover the full lifecycle end to end.
+            </p>
+
+            <div className="art-pill-pile" aria-label="Core engineering capabilities">
+              {SERVICE_PILLS.map((item) => (
+                <span
+                  key={item.label}
+                  className={`art-service-pill ${item.dark ? 'is-dark' : ''}`}
+                  style={{ '--pill-rot': item.rot } as React.CSSProperties}
                 >
-                  {getIcon(category.icon)}
-                </div>
-                <div>
-                  <h3 style={{ fontSize: '1.15rem', color: '#fff', letterSpacing: '-0.01em' }}>
-                    {category.title}
-                  </h3>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
-                    {category.skills.length} core proficiencies
-                  </span>
-                </div>
-              </div>
-
-              {/* Skills List */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-                {category.skills.map((skill, sIdx) => (
-                  <div
-                    key={sIdx}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      padding: '0.55rem 0.75rem',
-                      borderRadius: '8px',
-                      background: 'rgba(255,255,255,0.02)',
-                      border: '1px solid rgba(255,255,255,0.04)',
-                      transition: 'all 0.2s ease',
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.background = 'rgba(0,255,136,0.05)';
-                      e.currentTarget.style.borderColor = 'rgba(0,255,136,0.2)';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.background = 'rgba(255,255,255,0.02)';
-                      e.currentTarget.style.borderColor = 'rgba(255,255,255,0.04)';
-                    }}
-                  >
-                    <span style={{ fontSize: '0.875rem', fontWeight: 500, color: '#e2e8f0' }}>
-                      {skill.name}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: '0.72rem',
-                        fontFamily: 'var(--font-mono)',
-                        padding: '0.15rem 0.5rem',
-                        borderRadius: '4px',
-                        background: 'rgba(0, 255, 136, 0.07)',
-                        border: '1px solid rgba(0, 255, 136, 0.18)',
-                        color: 'var(--accent-primary)',
-                      }}
-                    >
-                      {skill.level}
-                    </span>
-                  </div>
-                ))}
-              </div>
+                  {item.label}
+                </span>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       </div>
     </section>

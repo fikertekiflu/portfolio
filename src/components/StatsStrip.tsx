@@ -1,103 +1,86 @@
 'use client';
 
 import React from 'react';
-import { PERSONAL_INFO } from '@/data/portfolioData';
-import { GitBranch, Layers, Cpu, Award } from 'lucide-react';
 
 export default function StatsStrip() {
   const stats = [
     {
-      value: "Matrix Tech",
-      label: "Full Stack Engineer",
-      desc: "Scalable enterprise web applications",
-      icon: Layers,
-      color: "var(--accent-primary)"
+      index: '01',
+      value: 'Matrix Tech',
+      label: 'Full-Stack Engineer',
+      desc: 'Architecting scalable enterprise web platforms',
     },
     {
-      value: "6+",
-      label: "Curated Production Projects",
-      desc: "Live SaaS, Fintech Escrow & Go backend",
-      icon: GitBranch,
-      color: "#38bdf8"
+      index: '02',
+      value: '6+ Shipped',
+      label: 'Curated Production Work',
+      desc: 'Live SaaS apps, fintech escrow & Go services',
     },
     {
-      value: "15+",
-      label: "Core Technologies",
-      desc: "Next.js, TypeScript, Go, Node.js, SQL",
-      icon: Cpu,
-      color: "#a78bfa"
+      index: '03',
+      value: '15+ Tools',
+      label: 'End-to-End Stack',
+      desc: 'Next.js, TypeScript, Go, NestJS, SQL & Redis',
     },
     {
-      value: "100%",
-      label: "Fintech & SaaS Precision",
-      desc: "High reliability, security & type-safety",
-      icon: Award,
-      color: "#f59e0b"
-    }
+      index: '04',
+      value: '99.9%',
+      label: 'Reliability Focus',
+      desc: 'Type-safe architecture built for production load',
+    },
   ];
 
   return (
-    <section style={{ padding: '2.5rem 0', position: 'relative', zIndex: 2 }}>
+    <section style={{ padding: '1rem 0 3.5rem', position: 'relative', zIndex: 2 }}>
       <div className="container">
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            gap: '1.25rem',
-          }}
-        >
-          {stats.map((item, idx) => {
-            const Icon = item.icon;
-            return (
+        <div className="stats-ledger reveal">
+          {stats.map((item) => (
+            <div key={item.index} className="stats-cell">
               <div
-                key={idx}
-                className="glass-card reveal-fade-up"
                 style={{
-                  padding: '1.5rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '0.4rem',
-                  border: '1px solid rgba(255,255,255,0.06)',
-                  transitionDelay: `${idx * 0.1}s`,
+                  fontFamily: 'var(--font-code)',
+                  fontSize: '0.72rem',
+                  color: 'var(--accent-warm)',
+                  fontWeight: 600,
+                  marginBottom: '0.65rem',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                  <span
-                    style={{
-                      fontSize: '2.4rem',
-                      fontWeight: 800,
-                      fontFamily: 'var(--font-display)',
-                      color: item.color,
-                      letterSpacing: '-0.03em',
-                      lineHeight: 1,
-                    }}
-                  >
-                    {item.value}
-                  </span>
-                  <div
-                    style={{
-                      width: '38px',
-                      height: '38px',
-                      borderRadius: '10px',
-                      background: 'rgba(255,255,255,0.04)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: item.color,
-                    }}
-                  >
-                    <Icon size={20} />
-                  </div>
-                </div>
-                <div style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--text-primary)' }}>
-                  {item.label}
-                </div>
-                <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                  {item.desc}
-                </div>
+                {item.index}
               </div>
-            );
-          })}
+              <div
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  fontSize: 'clamp(1.65rem, 2.5vw, 2.1rem)',
+                  fontWeight: 500,
+                  letterSpacing: '-0.03em',
+                  color: 'var(--ink-primary)',
+                  lineHeight: 1.1,
+                  marginBottom: '0.45rem',
+                }}
+              >
+                {item.value}
+              </div>
+              <div
+                style={{
+                  fontWeight: 600,
+                  fontSize: '0.88rem',
+                  color: 'var(--ink-primary)',
+                  marginBottom: '0.2rem',
+                }}
+              >
+                {item.label}
+              </div>
+              <div
+                style={{
+                  fontSize: '0.8rem',
+                  color: 'var(--ink-muted)',
+                  lineHeight: 1.5,
+                }}
+              >
+                {item.desc}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
