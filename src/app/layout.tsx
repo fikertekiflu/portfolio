@@ -4,7 +4,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'Fikerte Kiflu — Full-Stack Software Engineer',
   description:
-    'Personal portfolio of Fikerte Kiflu (Fikir). Full-stack software engineer crafting production SaaS platforms, fintech escrow systems, and scalable web architectures.',
+    'Personal portfolio of Fikerte Kiflu (Fikir). Full-stack software developer building corporate websites, SaaS web apps, and enterprise ERP systems with Next.js, TypeScript, NestJS, and Go.',
   keywords: [
     'Fikerte Kiflu',
     'Fikir',
@@ -26,17 +26,13 @@ export const metadata: Metadata = {
     url: 'https://github.com/fikertekiflu',
     title: 'Fikerte Kiflu — Full-Stack Software Engineer',
     description:
-      'Production SaaS platforms, fintech escrow workflows, and high-concurrency systems by Fikerte Kiflu.',
+      'Corporate websites, live web applications, and enterprise ERP systems by Fikerte Kiflu.',
     siteName: 'Fikerte Kiflu Portfolio',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Fikerte Kiflu — Full-Stack Software Engineer',
     description: 'Engineering resilient web systems with Next.js, TypeScript, Go, and Node.js.',
-  },
-  icons: {
-    icon: '/icon.svg',
-    apple: '/icon.svg',
   },
 };
 
