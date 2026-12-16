@@ -2,13 +2,12 @@
 
 import React, { useState } from 'react';
 import { PERSONAL_INFO } from '@/data/portfolioData';
-import { Mail, Phone, Copy, Check, Send, MapPin, ArrowUpRight } from 'lucide-react';
+import { Mail, Copy, Check, Send, MapPin, ArrowUpRight } from 'lucide-react';
 import GithubIcon from '@/components/icons/GithubIcon';
 import confetti from 'canvas-confetti';
 
 export default function Contact() {
   const [emailCopied, setEmailCopied] = useState(false);
-  const [phoneCopied, setPhoneCopied] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -21,14 +20,6 @@ export default function Contact() {
     navigator.clipboard.writeText(PERSONAL_INFO.email);
     setEmailCopied(true);
     setTimeout(() => setEmailCopied(false), 2500);
-  };
-
-  const copyPhone = () => {
-    if (PERSONAL_INFO.phone) {
-      navigator.clipboard.writeText(PERSONAL_INFO.phone);
-      setPhoneCopied(true);
-      setTimeout(() => setPhoneCopied(false), 2500);
-    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -62,7 +53,7 @@ export default function Contact() {
             Let&apos;s build <em>something lasting.</em>
           </h2>
           <p className="section-desc">
-            Looking for a full-stack engineer for your team, or planning a SaaS or fintech product? Reach out directly or send a note below.
+            Looking for a full-stack engineer for your team, or planning a web app or enterprise ERP? Reach out directly or send a note below.
           </p>
         </div>
 
@@ -134,7 +125,7 @@ export default function Contact() {
                         whiteSpace: 'nowrap',
                       }}
                     >
-                      {PERSONAL_INFO.email}
+                      Direct Email Inquiry
                     </div>
                   </div>
                 </div>
@@ -153,72 +144,6 @@ export default function Contact() {
                 >
                   {emailCopied ? <Check size={13} /> : <Copy size={13} />}
                   <span>{emailCopied ? 'Copied' : 'Copy'}</span>
-                </button>
-              </div>
-
-              {/* Phone Box */}
-              <div
-                style={{
-                  background: 'var(--bg-canvas)',
-                  border: '1px solid var(--border-hairline)',
-                  borderRadius: '14px',
-                  padding: '1rem 1.1rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '0.75rem',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', minWidth: 0 }}>
-                  <a
-                    href={`tel:${PERSONAL_INFO.phone}`}
-                    title="Call directly"
-                    style={{
-                      width: '38px',
-                      height: '38px',
-                      borderRadius: '10px',
-                      background: 'var(--accent-warm-soft)',
-                      color: 'var(--accent-warm)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <Phone size={17} />
-                  </a>
-                  <div style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: '0.68rem', fontFamily: 'var(--font-code)', color: 'var(--ink-muted)' }}>
-                      PHONE / WHATSAPP / TELEGRAM
-                    </div>
-                    <a
-                      href={`tel:${PERSONAL_INFO.phone}`}
-                      style={{
-                        fontSize: '0.9rem',
-                        fontWeight: 600,
-                        color: 'var(--ink-primary)',
-                        display: 'block',
-                      }}
-                    >
-                      {PERSONAL_INFO.phone}
-                    </a>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={copyPhone}
-                  className="btn-secondary"
-                  style={{
-                    padding: '0.42rem 0.8rem',
-                    fontSize: '0.76rem',
-                    flexShrink: 0,
-                    borderColor: phoneCopied ? 'var(--accent-primary)' : undefined,
-                    color: phoneCopied ? 'var(--accent-primary)' : undefined,
-                  }}
-                >
-                  {phoneCopied ? <Check size={13} /> : <Copy size={13} />}
-                  <span>{phoneCopied ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
 

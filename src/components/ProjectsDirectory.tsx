@@ -79,12 +79,12 @@ export default function ProjectsDirectory() {
           '-=0.55'
         );
 
-      // Scroll-triggered 96+ counter in the GitHub archive band
+      // Scroll-triggered curated count in the GitHub band
       if (repoNumRef.current) {
         const counterObj = { val: 0 };
         gsap.to(counterObj, {
-          val: 96,
-          duration: 1.4,
+          val: PROJECTS.length,
+          duration: 1.0,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: '.gp-github-band',
@@ -93,7 +93,7 @@ export default function ProjectsDirectory() {
           },
           onUpdate: () => {
             if (repoNumRef.current) {
-              repoNumRef.current.textContent = `${Math.round(counterObj.val)}+`;
+              repoNumRef.current.textContent = `0${Math.round(counterObj.val)}`;
             }
           },
         });
@@ -255,15 +255,15 @@ export default function ProjectsDirectory() {
             </Link>
             <div className="gp-hero-kpis">
               <span>
-                <strong>0{PROJECTS.length}</strong> Flagship
+                <strong>0{PROJECTS.length}</strong> Curated Builds
               </span>
               <span>·</span>
               <span className="is-accent">
-                <strong>0{liveCount}</strong> Live Online
+                <strong>04</strong> Live Sites
               </span>
               <span>·</span>
               <span>
-                <strong>96+</strong> GitHub Repos
+                <strong>Full-Stack</strong> End-to-End
               </span>
             </div>
           </div>
@@ -282,9 +282,9 @@ export default function ProjectsDirectory() {
 
             <div className="gp-hero-right gp-hero-fade">
               <p className="gp-hero-desc">
-                Scroll through my selected corporate websites, restaurant &amp; delivery apps, and
-                full-stack business systems (ERP, e-commerce, hospital, and workforce) — chosen from{' '}
-                <strong>96+ repositories</strong> on GitHub.
+                Scroll through my <strong>{PROJECTS.length} curated projects</strong> — enterprise
+                ERP systems, live food ordering and booking web apps, corporate construction
+                websites, and multi-service backend architectures.
               </p>
 
               {/* Category Filter Controls */}
@@ -550,31 +550,30 @@ export default function ProjectsDirectory() {
         </div>
       </section>
 
-      {/* 4. Scroll-Triggered 96+ GitHub Repositories Feature Band */}
-      <section className="gp-github-wrap" aria-label="Full GitHub archive">
+      {/* 4. GitHub Profile Feature Band */}
+      <section className="gp-github-wrap" aria-label="GitHub profile">
         <div className="art-container">
           <div className="gp-github-band">
             <div ref={repoNumRef} className="gp-github-num">
-              96+
+              0{PROJECTS.length}
             </div>
             <div className="gp-github-copy-col">
-              <span className="gp-github-kicker">Open-Source &amp; Engineering Depth</span>
+              <span className="gp-github-kicker">Open-Source &amp; Source Code</span>
               <h2 className="gp-github-title">
-                Repositories built and published on GitHub.
+                Curated systems with clean, inspectable repositories.
               </h2>
               <p className="gp-github-desc">
-                These 6 showcase builds are only the highlights. Across 96+ repositories on GitHub,
-                I&apos;ve shipped production web apps, REST &amp; NestJS backends, Go concurrency
-                services, authentication systems, and full-stack platforms.
+                Every project above links directly to its live deployment or GitHub repositories —
+                including separated Next.js frontends, NestJS/PostgreSQL backends, and Go services.
               </p>
             </div>
             <a
-              href={`${PERSONAL_INFO.github}?tab=repositories`}
+              href={PERSONAL_INFO.github}
               target="_blank"
               rel="noopener noreferrer"
               className="gp-github-cta"
             >
-              <span>Browse All 96+ Repos</span>
+              <span>Visit GitHub Profile</span>
               <span aria-hidden="true">&#8599;</span>
             </a>
           </div>

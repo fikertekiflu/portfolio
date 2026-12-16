@@ -37,7 +37,7 @@ const STAGES: CraftStage[] = [
     short: 'Systems',
     headline: 'Built cleanly, shipped live.',
     description:
-      'Normalized schemas, Redis caching, 96+ GitHub repositories, and reliable production deployments.',
+      'Normalized schemas, Redis caching, curated full-stack systems, and live production deployments.',
     stack: ['PostgreSQL', 'MongoDB', 'Redis', 'Docker', 'Vercel'],
   },
 ];

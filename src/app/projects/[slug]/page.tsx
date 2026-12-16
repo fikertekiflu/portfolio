@@ -32,27 +32,30 @@ export default async function ProjectDetailPage({
 }) {
   const { slug } = await params;
   const project = getProjectById(slug);
-  if (!project) notFound();
 
-  const currentIdx = PROJECTS.findIndex((p) => p.id === project.id);
-  const nextProject = PROJECTS[(currentIdx + 1) % PROJECTS.length];
+  if (!project) {
+    notFound();
+  }
+
+  const currentIndex = PROJECTS.findIndex((p) => p.id === project.id);
+  const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
 
   return (
     <main style={{ position: 'relative', minHeight: '100vh' }}>
       <Navbar />
 
-      <article className="cs-wrap">
+      <article className="pd-page">
         <div className="art-container">
-          {/* Top Breadcrumb & Status */}
-          <div className="cs-top-bar">
-            <Link href="/projects" className="pd-back-link">
+          {/* Top Navigation & Status */}
+          <div className="pd-topbar">
+            <Link href="/projects" className="pj-back-link">
               &larr; All Projects
             </Link>
             <div className="cs-top-pills">
               <span className="cs-pill-outline">{project.category}</span>
               <span className="cs-pill-outline">{project.year}</span>
               {project.liveUrl ? (
-                <span className="cs-pill-accent">Live on Vercel</span>
+                <span className="cs-pill-accent">{project.badge}</span>
               ) : (
                 <span className="cs-pill-unhosted">Not Deployed · Source on GitHub</span>
               )}
@@ -60,33 +63,39 @@ export default async function ProjectDetailPage({
           </div>
 
           {/* Case Study Header */}
-          <header className="cs-header">
-            <h1 className="cs-title">{project.title}</h1>
-            <p className="cs-subtitle">{project.subtitle}</p>
+          <header className="pd-header">
+            <h1 className="pd-title">{project.title}</h1>
+            <p className="pd-subtitle">{project.subtitle}</p>
 
-            {/* Transparent Deployment Notice for Non-Deployed Projects */}
-            {!project.liveUrl && project.deploymentNote && (
-              <div className="cs-deploy-banner" role="status">
-                <strong>Deployment Status:</strong> {project.deploymentNote}
-              </div>
-            )}
-
-            <div className="cs-actions">
+            <div className="pd-actions">
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="cs-btn-primary"
+                  className="pj-btn-primary"
                 >
-                  Visit Live Website &#8599;
+                  {project.liveLabel ? `Visit ${project.liveLabel}` : 'Visit Live Website'} &#8599;
+                </a>
+              )}
+              {project.secondaryLiveUrl && (
+                <a
+                  href={project.secondaryLiveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pj-btn-primary"
+                >
+                  {project.secondaryLiveLabel
+                    ? `Visit ${project.secondaryLiveLabel}`
+                    : 'Visit Second Site'}{' '}
+                  &#8599;
                 </a>
               )}
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={project.liveUrl ? 'cs-btn-secondary' : 'cs-btn-primary'}
+                className={project.liveUrl ? 'pj-btn-outline' : 'pj-btn-primary'}
               >
                 View Source on GitHub &#8599;
               </a>
@@ -95,92 +104,103 @@ export default async function ProjectDetailPage({
                   href={project.backendGithubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="cs-btn-secondary"
+                  className="pj-btn-outline"
                 >
-                  Backend Repository &#8599;
+                  Second Repository &#8599;
                 </a>
               )}
             </div>
+
+            {!project.liveUrl && project.deploymentNote && (
+              <div className="pd-deploy-banner">
+                <strong>Deployment Status:</strong> {project.deploymentNote}
+              </div>
+            )}
           </header>
 
-          {/* Bespoke Full-Width Project Showcase Image */}
-          <div className="cs-hero-media">
+          {/* Hero Project Showcase Image */}
+          <div className="pd-hero-media">
             <img src={project.image} alt={`${project.title} showcase`} />
           </div>
 
-          {/* 2-Column Case Study Breakdown */}
-          <div className="cs-body-grid">
-            <div className="cs-main-col">
-              <section className="cs-block">
-                <h2 className="cs-h2">Project Overview</h2>
-                <p className="cs-text">{project.description}</p>
+          {/* 2-Column Case Study Body */}
+          <div className="pd-body-grid">
+            <div className="pd-narrative">
+              <section className="pd-block">
+                <h2 className="pd-section-label">Overview</h2>
+                <p className="pd-paragraph">{project.description}</p>
               </section>
 
-              <section className="cs-block">
-                <h2 className="cs-h2">Key Engineering Highlights</h2>
-                <ul className="cs-highlights">
-                  {project.highlights.map((item, i) => (
-                    <li key={i}>
-                      <span className="cs-highlight-num">0{i + 1}</span>
+              <section className="pd-block">
+                <h2 className="pd-section-label">Key Engineering Highlights</h2>
+                <ol className="pd-highlights">
+                  {project.highlights.map((item, idx) => (
+                    <li key={idx} className="pd-highlight-item">
+                      <span className="pd-highlight-num">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
                       <span>{item}</span>
                     </li>
                   ))}
-                </ul>
+                </ol>
               </section>
             </div>
 
-            <aside className="cs-side-col">
-              <div className="cs-spec-card">
-                <div className="cs-spec-row">
-                  <span className="cs-spec-key">Category</span>
-                  <span className="cs-spec-val">{project.category}</span>
+            {/* Right Flat Sand Architecture Sidebar */}
+            <aside className="pd-sidebar">
+              <div className="pd-meta-group">
+                <span className="pd-meta-key">Architecture</span>
+                <p className="pd-meta-val">{project.architecture}</p>
+              </div>
+
+              <div className="pd-meta-group">
+                <span className="pd-meta-key">Category</span>
+                <p className="pd-meta-val">{project.category}</p>
+              </div>
+
+              <div className="pd-meta-group">
+                <span className="pd-meta-key">Deployment</span>
+                <p className="pd-meta-val">
+                  {project.liveUrl
+                    ? `Live Online (${project.badge})`
+                    : 'Not Deployed — GitHub Source Available'}
+                </p>
+              </div>
+
+              <div className="pd-meta-group">
+                <span className="pd-meta-key">Highlights</span>
+                <div className="pd-metrics-list">
+                  {project.metrics.map((metric) => (
+                    <span key={metric} className="pd-metric-item">
+                      {metric}
+                    </span>
+                  ))}
                 </div>
-                <div className="cs-spec-row">
-                  <span className="cs-spec-key">Deployment</span>
-                  <span className="cs-spec-val">
-                    {project.liveUrl
-                      ? 'Live Production (Vercel)'
-                      : 'Not Deployed — GitHub Source Available'}
-                  </span>
-                </div>
-                <div className="cs-spec-row">
-                  <span className="cs-spec-key">Architecture</span>
-                  <span className="cs-spec-val">{project.architecture}</span>
-                </div>
-                <div className="cs-spec-row">
-                  <span className="cs-spec-key">Key Highlights</span>
-                  <div className="cs-spec-list">
-                    {project.metrics.map((m) => (
-                      <span key={m} className="cs-metric-tag">
-                        {m}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div className="cs-spec-row">
-                  <span className="cs-spec-key">Tech Stack</span>
-                  <div className="cs-spec-list">
-                    {project.tags.map((t) => (
-                      <span key={t} className="pd-tag">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
+              </div>
+
+              <div className="pd-meta-group">
+                <span className="pd-meta-key">Technologies</span>
+                <div className="pj-card-tags">
+                  {project.tags.map((tag) => (
+                    <span key={tag} className="pj-tag is-surface">
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
             </aside>
           </div>
 
-          {/* Next Project Navigation Strip */}
-          <Link href={`/projects/${nextProject.id}`} className="cs-next-card">
+          {/* Next Project Banner */}
+          <Link href={`/projects/${nextProject.id}`} className="pd-next-card">
             <div>
-              <span className="cs-next-label">Next Project</span>
-              <h3 className="cs-next-title">{nextProject.title}</h3>
-              <p className="cs-next-sub">
+              <span className="pd-next-label">Next Project</span>
+              <h2 className="pd-next-title">{nextProject.title}</h2>
+              <p className="pd-next-sub">
                 {nextProject.category} · {nextProject.badge}
               </p>
             </div>
-            <span className="cs-next-arrow" aria-hidden="true">
+            <span className="pd-next-arrow" aria-hidden="true">
               &rarr;
             </span>
           </Link>

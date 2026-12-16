@@ -35,19 +35,19 @@ export default function Hero() {
       {/* Centered Editorial Poster Stage — Flanked Cards Never Cover Headline */}
       <div className="art-container art-hero-center">
         <div className="art-hero-stage">
-          {/* Left Compact Warm-Matched Floating Card */}
+          {/* Left Compact Project Preview Card — Real Portfolio Visual */}
           <article className="art-float-card is-left">
             <div className="art-float-card-media">
               <img
-                src="https://images.unsplash.com/photo-1634835819643-a28aa6288d99?auto=format&fit=crop&w=640&q=85"
-                alt="Warm sunlit wooden desk with MacBook and coffee"
+                src="/projects/super-erp.jpg"
+                alt="SuperERP modular enterprise operations interface"
                 className="art-float-card-img"
               />
             </div>
             <div className="art-float-card-body">
-              <h2 className="art-float-card-title">Scale</h2>
+              <h2 className="art-float-card-title">Enterprise ERP</h2>
               <p className="art-float-card-text">
-                Fast Next.js &amp; TypeScript apps engineered for real users.
+                Multi-module NestJS, PostgreSQL &amp; Next.js business systems.
               </p>
             </div>
           </article>
@@ -59,19 +59,19 @@ export default function Hero() {
             People <span className="art-display-accent">Love</span> Using.
           </h1>
 
-          {/* Right Compact Warm-Matched Floating Card */}
+          {/* Right Compact Project Preview Card — Real Portfolio Visual */}
           <article className="art-float-card is-right">
             <div className="art-float-card-media">
               <img
-                src="https://images.unsplash.com/photo-1758974643303-df01b895e6a7?auto=format&fit=crop&w=640&q=85"
-                alt="Minimalist sunlit warm beige workspace with laptop"
+                src="/projects/rome-delivery.jpg?v=2"
+                alt="Rome Restaurant online ordering and delivery web app"
                 className="art-float-card-img"
               />
             </div>
             <div className="art-float-card-body">
-              <h2 className="art-float-card-title">Precision</h2>
+              <h2 className="art-float-card-title">Live Web Apps</h2>
               <p className="art-float-card-text">
-                Corporate sites, SaaS &amp; Go backends built clean.
+                Food ordering, reservations &amp; corporate platforms live online.
               </p>
             </div>
           </article>
@@ -82,11 +82,11 @@ export default function Hero() {
       <div className="art-container">
         <div className="art-hero-bottom">
           <p className="art-hero-tagline">
-            Hi, I&apos;m Fikerte Kiflu — Full-Stack
+            Hi, I&apos;m Fikerte (Fikir) — Full-Stack
             <br />
-            Software Developer
+            Engineer · Addis Ababa
           </p>
-          <p className="art-hero-since">Since 2023</p>
+          <p className="art-hero-since">Since 2022</p>
         </div>
       </div>
     </section>

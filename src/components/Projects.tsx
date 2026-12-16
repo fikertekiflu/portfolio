@@ -5,13 +5,12 @@ import Link from 'next/link';
 import { PROJECTS, PROJECT_CATEGORIES, ProjectCategory } from '@/data/portfolioData';
 
 const TONES: ('tone-sand' | 'tone-accent' | 'tone-espresso' | 'tone-olive')[] = [
-  'tone-sand',
-  'tone-accent',
-  'tone-sand',
-  'tone-olive',
-  'tone-sand',
-  'tone-accent',
   'tone-espresso',
+  'tone-olive',
+  'tone-accent',
+  'tone-sand',
+  'tone-espresso',
+  'tone-sand',
 ];
 
 const HOME_PROJECTS = PROJECTS.filter((p) => p.featured);
@@ -58,9 +57,9 @@ export default function Projects() {
 
           <div className="art-portfolio-head" style={{ marginBottom: 0 }}>
             <h2 className="art-h2">
-              My most impactful
+              Selected systems
               <br />
-              and solid works
+              &amp; live client work
             </h2>
           </div>
         </div>
@@ -121,7 +120,17 @@ export default function Projects() {
                           rel="noopener noreferrer"
                           className="art-stack-btn"
                         >
-                          Live Site &#8599;
+                          {project.liveLabel ?? 'Live Site'} &#8599;
+                        </a>
+                      )}
+                      {project.secondaryLiveUrl && (
+                        <a
+                          href={project.secondaryLiveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="art-stack-btn"
+                        >
+                          {project.secondaryLiveLabel ?? 'Live Site 2'} &#8599;
                         </a>
                       )}
                       <a
@@ -144,11 +153,11 @@ export default function Projects() {
         <div className="art-portfolio-footer-cta reveal">
           <div>
             <h3 className="art-pf-cta-title">
-              Explore the dedicated Projects page · 96+ repos on GitHub
+              Explore all {PROJECTS.length} curated case studies
             </h3>
             <p className="art-pf-cta-sub">
-              Browse all {PROJECTS.length} selected projects (4 live online + 4 full-stack systems
-              on GitHub) plus 96+ total repositories.
+              4 live production websites &amp; web apps plus 4 full-stack enterprise systems with
+              architecture notes and source code on GitHub.
             </p>
           </div>
           <Link href="/projects" className="art-pf-cta-btn">

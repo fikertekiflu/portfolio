@@ -1,38 +1,44 @@
 import type { Metadata } from 'next';
 import './globals.css';
 
+const SITE_URL = 'https://portfolio-mauve-alpha-79.vercel.app';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'Fikerte Kiflu — Full-Stack Software Engineer',
   description:
-    'Personal portfolio of Fikerte Kiflu (Fikir). Full-stack software developer building corporate websites, SaaS web apps, and enterprise ERP systems with Next.js, TypeScript, NestJS, and Go.',
+    'Portfolio of Fikerte Kiflu (Fikir). Full-stack software engineer building multi-module enterprise ERP systems, live web apps, and corporate platforms with Next.js, TypeScript, NestJS, Go, and PostgreSQL.',
   keywords: [
     'Fikerte Kiflu',
     'Fikir',
     'Full-Stack Developer',
     'Software Engineer',
+    'Enterprise ERP',
     'Next.js',
     'TypeScript',
     'React',
+    'NestJS',
     'Go',
     'Node.js',
     'PostgreSQL',
     'Portfolio',
   ],
-  authors: [{ name: 'Fikerte Kiflu', url: 'https://github.com/fikertekiflu' }],
+  authors: [{ name: 'Fikerte Kiflu', url: SITE_URL }],
   creator: 'Fikerte Kiflu',
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://github.com/fikertekiflu',
+    url: SITE_URL,
     title: 'Fikerte Kiflu — Full-Stack Software Engineer',
     description:
-      'Corporate websites, live web applications, and enterprise ERP systems by Fikerte Kiflu.',
+      'Enterprise ERP systems, live web applications, and corporate platforms built with Next.js, TypeScript, NestJS, Go & PostgreSQL.',
     siteName: 'Fikerte Kiflu Portfolio',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Fikerte Kiflu — Full-Stack Software Engineer',
-    description: 'Engineering resilient web systems with Next.js, TypeScript, Go, and Node.js.',
+    description:
+      'Enterprise ERP systems, live web apps & scalable backends with Next.js, TypeScript, NestJS & Go.',
   },
 };
 

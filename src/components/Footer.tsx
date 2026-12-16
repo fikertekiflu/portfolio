@@ -18,7 +18,7 @@ export default function Footer() {
   const [topic, setTopic] = useState(PROJECT_TOPICS[0]);
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const [copiedKey, setCopiedKey] = useState<'email' | 'phone' | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
     const footer = footerRef.current;
@@ -81,10 +81,10 @@ export default function Footer() {
     setSubmitted(false);
   };
 
-  const handleCopy = (value: string, key: 'email' | 'phone') => {
-    navigator.clipboard.writeText(value);
-    setCopiedKey(key);
-    setTimeout(() => setCopiedKey(null), 2200);
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(PERSONAL_INFO.email);
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2200);
   };
 
   const mailtoHref = `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(
@@ -126,24 +126,12 @@ export default function Footer() {
               <button
                 type="button"
                 className="ft-coord-row"
-                onClick={() => handleCopy(PERSONAL_INFO.email, 'email')}
+                onClick={handleCopyEmail}
               >
                 <span className="ft-coord-label">Email</span>
-                <span className="ft-coord-val">{PERSONAL_INFO.email}</span>
+                <span className="ft-coord-val">Direct Email Inquiry</span>
                 <span className="ft-coord-action">
-                  {copiedKey === 'email' ? 'Copied ✓' : 'Copy'}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                className="ft-coord-row"
-                onClick={() => handleCopy(PERSONAL_INFO.phone, 'phone')}
-              >
-                <span className="ft-coord-label">Phone</span>
-                <span className="ft-coord-val">+251 993 817 650</span>
-                <span className="ft-coord-action">
-                  {copiedKey === 'phone' ? 'Copied ✓' : 'Copy'}
+                  {copiedEmail ? 'Copied ✓' : 'Copy'}
                 </span>
               </button>
 
@@ -157,6 +145,12 @@ export default function Footer() {
                 <span className="ft-coord-val">github.com/fikertekiflu</span>
                 <span className="ft-coord-action">Open &#8599;</span>
               </a>
+
+              <div className="ft-coord-row" style={{ cursor: 'default' }}>
+                <span className="ft-coord-label">Based In</span>
+                <span className="ft-coord-val">Addis Ababa · Remote Worldwide</span>
+                <span className="ft-coord-action">UTC+3</span>
+              </div>
             </div>
 
             <div className="ft-avail-pill">
@@ -255,7 +249,7 @@ export default function Footer() {
                 </div>
 
                 <div className="ft-form-footer">
-                  <span className="ft-form-note">Direct reply · {PERSONAL_INFO.email}</span>
+                  <span className="ft-form-note">Typically replies within 24 hours</span>
                   <button type="submit" className="ft-submit-btn">
                     <span>Send Message</span>
                     <span aria-hidden="true">&rarr;</span>

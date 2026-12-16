@@ -155,7 +155,7 @@ export default function Experience() {
                       <p className="expb-desc expb-anim">{exp.description}</p>
 
                       <ul className="expb-bullets expb-anim">
-                        {exp.bullets.slice(0, 2).map((bullet, bIdx) => (
+                        {exp.bullets.slice(0, 3).map((bullet, bIdx) => (
                           <li key={bIdx}>
                             <span className="expb-bullet-arrow" aria-hidden="true">
                               &rarr;

@@ -14,7 +14,7 @@ export default function StatsStrip() {
       index: '02',
       value: '6+ Shipped',
       label: 'Curated Production Work',
-      desc: 'Live SaaS apps, fintech escrow & Go services',
+      desc: 'Enterprise ERP, live web apps & Go services',
     },
     {
       index: '03',

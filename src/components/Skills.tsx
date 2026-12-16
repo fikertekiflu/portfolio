@@ -8,7 +8,7 @@ const SERVICE_PILLS: { label: string; rot: string; dark?: boolean }[] = [
   { label: 'TypeScript', rot: '-14deg', dark: true },
   { label: 'Go Concurrency', rot: '4deg' },
   { label: 'NestJS & Node.js', rot: '-6deg', dark: true },
-  { label: 'Fintech & Escrow', rot: '7deg' },
+  { label: 'Enterprise ERP', rot: '7deg' },
   { label: 'SaaS Architecture', rot: '-11deg', dark: true },
   { label: 'PostgreSQL & Redis', rot: '3deg' },
   { label: 'Cloud & CI/CD', rot: '-4deg' },
@@ -20,7 +20,7 @@ export default function Skills() {
       <div className="art-container">
         <div className="reveal">
           <h2 className="art-h2" style={{ maxWidth: '820px', marginBottom: '48px' }}>
-            I transform ideas into resilient systems that leave a lasting impact.
+            Full-stack web apps, from database schema to live UI.
           </h2>
 
           {/* Oversized Terracotta Accent Showcase Card + Tilted Pill Pile */}
