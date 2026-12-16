@@ -153,11 +153,11 @@ export default function Projects() {
         <div className="art-portfolio-footer-cta reveal">
           <div>
             <h3 className="art-pf-cta-title">
-              Explore all {PROJECTS.length} curated case studies
+              Explore all {PROJECTS.length} curated case studies · 40+ projects on GitHub
             </h3>
             <p className="art-pf-cta-sub">
-              4 live production websites &amp; web apps plus 4 full-stack enterprise systems with
-              architecture notes and source code on GitHub.
+              4 live production websites &amp; web apps, 4 full-stack enterprise systems, and 40+
+              projects published on GitHub.
             </p>
           </div>
           <Link href="/projects" className="art-pf-cta-btn">

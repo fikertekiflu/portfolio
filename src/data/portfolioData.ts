@@ -68,7 +68,7 @@ export const PERSONAL_INFO = {
   stats: [
     { label: 'Curated Projects', value: '7' },
     { label: 'Live Websites & Apps', value: '4' },
-    { label: 'Core Stack Layers', value: 'Full' },
+    { label: 'Projects on GitHub', value: '40+' },
     { label: 'Coding Since', value: '2022' },
   ],
 };
@@ -394,7 +394,7 @@ Full-Stack Developer — Enterprise ERP, Live Web Apps & Corporate Platforms.`,
   skills: `FRONTEND: Next.js, React, TypeScript, Tailwind CSS, GSAP, Lenis
 BACKEND:  Node.js, Go (Golang), NestJS, Python, RESTful APIs
 DATABASE: PostgreSQL, MongoDB, Redis, MySQL, TypeORM`,
-  projects: `CURATED PROJECTS (7 BUILDS · 4 LIVE SITES):
+  projects: `CURATED PROJECTS (7 HIGHLIGHTS · 40+ PROJECTS ON GITHUB):
   [1] SuperERP Enterprise (GitHub / Self-Hosted) -> github.com/fikertekiflu/SuperERp
   [2] Rome Restaurant & Delivery (LIVE) -> https://rome-resturant.onrender.com/
   [3] Habesha Restaurant (LIVE) -> https://habesha-restaurant-frontend.vercel.app

@@ -93,8 +93,8 @@ export default function AboutPageView() {
       if (reposCountRef.current) {
         const counter = { val: 0 };
         gsap.to(counter, {
-          val: 7,
-          duration: 1.0,
+          val: 40,
+          duration: 1.2,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: '.abp-ribbon',
@@ -103,7 +103,7 @@ export default function AboutPageView() {
           },
           onUpdate: () => {
             if (reposCountRef.current) {
-              reposCountRef.current.textContent = `0${Math.round(counter.val)}`;
+              reposCountRef.current.textContent = `${Math.round(counter.val)}+`;
             }
           },
         });
@@ -229,11 +229,11 @@ export default function AboutPageView() {
             </div>
 
             <div className="abp-ribbon-item">
-              <span className="abp-ribbon-label">Portfolio</span>
+              <span className="abp-ribbon-label">GitHub</span>
               <strong className="abp-ribbon-val">
-                <span ref={reposCountRef}>07</span>
+                <span ref={reposCountRef}>40+</span>
               </strong>
-              <span className="abp-ribbon-sub">Curated Case Studies</span>
+              <span className="abp-ribbon-sub">Projects Published on GitHub</span>
             </div>
 
             <div className="abp-ribbon-item">

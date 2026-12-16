@@ -105,11 +105,11 @@ export default function Gallery() {
         {/* Clean Proof & Archive CTA Blending Into the Terracotta Footer */}
         <div className="proc-bottom">
           <div className="proc-proof-line">
-            <span>7 Curated Projects</span>
+            <span>7 Curated Case Studies</span>
             <span aria-hidden="true">·</span>
-            <span>4 Live Websites &amp; Apps</span>
+            <span>4 Live Sites</span>
             <span aria-hidden="true">·</span>
-            <span>Enterprise ERP &amp; APIs</span>
+            <span>40+ Projects on GitHub</span>
           </div>
 
           <Link href="/projects" className="art-gallery-cta">

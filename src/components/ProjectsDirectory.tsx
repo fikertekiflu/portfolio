@@ -79,12 +79,12 @@ export default function ProjectsDirectory() {
           '-=0.55'
         );
 
-      // Scroll-triggered curated count in the GitHub band
+      // Scroll-triggered 40+ GitHub projects counter
       if (repoNumRef.current) {
         const counterObj = { val: 0 };
         gsap.to(counterObj, {
-          val: PROJECTS.length,
-          duration: 1.0,
+          val: 40,
+          duration: 1.2,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: '.gp-github-band',
@@ -93,7 +93,7 @@ export default function ProjectsDirectory() {
           },
           onUpdate: () => {
             if (repoNumRef.current) {
-              repoNumRef.current.textContent = `0${Math.round(counterObj.val)}`;
+              repoNumRef.current.textContent = `${Math.round(counterObj.val)}+`;
             }
           },
         });
@@ -263,7 +263,7 @@ export default function ProjectsDirectory() {
               </span>
               <span>·</span>
               <span>
-                <strong>Full-Stack</strong> End-to-End
+                <strong>40+</strong> GitHub Projects
               </span>
             </div>
           </div>
@@ -282,9 +282,9 @@ export default function ProjectsDirectory() {
 
             <div className="gp-hero-right gp-hero-fade">
               <p className="gp-hero-desc">
-                Scroll through my <strong>{PROJECTS.length} curated projects</strong> — enterprise
-                ERP systems, live food ordering and booking web apps, corporate construction
-                websites, and multi-service backend architectures.
+                Scroll through my <strong>{PROJECTS.length} curated case studies</strong> — chosen
+                from <strong>40+ projects on GitHub</strong> covering enterprise ERP systems, live
+                ordering &amp; booking web apps, corporate websites, and backend services.
               </p>
 
               {/* Category Filter Controls */}
@@ -550,30 +550,31 @@ export default function ProjectsDirectory() {
         </div>
       </section>
 
-      {/* 4. GitHub Profile Feature Band */}
+      {/* 4. 40+ GitHub Projects Feature Band */}
       <section className="gp-github-wrap" aria-label="GitHub profile">
         <div className="art-container">
           <div className="gp-github-band">
             <div ref={repoNumRef} className="gp-github-num">
-              0{PROJECTS.length}
+              40+
             </div>
             <div className="gp-github-copy-col">
-              <span className="gp-github-kicker">Open-Source &amp; Source Code</span>
+              <span className="gp-github-kicker">Open-Source &amp; Engineering Depth</span>
               <h2 className="gp-github-title">
-                Curated systems with clean, inspectable repositories.
+                Projects built and published on GitHub.
               </h2>
               <p className="gp-github-desc">
-                Every project above links directly to its live deployment or GitHub repositories —
-                including separated Next.js frontends, NestJS/PostgreSQL backends, and Go services.
+                These {PROJECTS.length} curated case studies are the highlights. Across 40+
+                projects on GitHub, I&apos;ve shipped production web apps, NestJS &amp; PostgreSQL
+                backends, Go services, and full-stack platforms.
               </p>
             </div>
             <a
-              href={PERSONAL_INFO.github}
+              href={`${PERSONAL_INFO.github}?tab=repositories`}
               target="_blank"
               rel="noopener noreferrer"
               className="gp-github-cta"
             >
-              <span>Visit GitHub Profile</span>
+              <span>Browse 40+ Projects on GitHub</span>
               <span aria-hidden="true">&#8599;</span>
             </a>
           </div>
