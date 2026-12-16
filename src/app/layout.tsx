@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
 
-const SITE_URL = 'https://portfolio-mauve-alpha-79.vercel.app';
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://portfolio-mauve-alpha-79.vercel.app';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

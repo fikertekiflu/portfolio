@@ -131,6 +131,17 @@ export default async function ProjectDetailPage({
                 <p className="pd-paragraph">{project.description}</p>
               </section>
 
+              <section className="pd-block pd-case-grid">
+                <div className="pd-case-box">
+                  <h2 className="pd-section-label">Core Technical Problem</h2>
+                  <p className="pd-case-copy">{project.problem}</p>
+                </div>
+                <div className="pd-case-box">
+                  <h2 className="pd-section-label">State, Concurrency &amp; Data Integrity</h2>
+                  <p className="pd-case-copy">{project.solution}</p>
+                </div>
+              </section>
+
               <section className="pd-block">
                 <h2 className="pd-section-label">Key Engineering Highlights</h2>
                 <ol className="pd-highlights">

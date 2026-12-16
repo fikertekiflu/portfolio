@@ -24,9 +24,9 @@ export default function StatsStrip() {
     },
     {
       index: '04',
-      value: '99.9%',
-      label: 'Reliability Focus',
-      desc: 'Type-safe architecture built for production load',
+      value: 'RBAC & SQL',
+      label: 'Data & Query Rigor',
+      desc: 'Indexed PostgreSQL schemas, Redis caching & Bull queues',
     },
   ];
 

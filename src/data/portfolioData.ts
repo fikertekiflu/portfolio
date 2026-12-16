@@ -24,6 +24,8 @@ export interface Project {
   accentColor: string;
   badge: string;
   metrics: string[];
+  problem: string;
+  solution: string;
   highlights: string[];
   architecture: string;
 }
@@ -31,7 +33,7 @@ export interface Project {
 export interface SkillCategory {
   title: string;
   icon: string;
-  skills: { name: string; level: string; icon?: string }[];
+  skills: { name: string; level: 'Primary' | 'Proficient' | 'Working'; context?: string }[];
 }
 
 export interface ExperienceItem {
@@ -61,7 +63,7 @@ export const PERSONAL_INFO = {
   status: 'AVAILABLE FOR HIRE / 2026',
   email: 'casssiopfiker@gmail.com',
   github: 'https://github.com/fikertekiflu',
-  siteUrl: 'https://portfolio-mauve-alpha-79.vercel.app',
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://portfolio-mauve-alpha-79.vercel.app',
   avatarUrl: 'https://avatars.githubusercontent.com/u/135379684?v=4',
   location: 'Addis Ababa, Ethiopia · Remote Worldwide',
   bio: 'Full-Stack Software Engineer at Matrix Technology (B.Sc. Software Engineering, Bahir Dar University; ALX Backend Graduate) shipping multi-module enterprise ERP systems, live client web applications, and high-concurrency backend services.',
@@ -93,6 +95,10 @@ export const PROJECTS: Project[] = [
     accentColor: '#1E1B18',
     badge: 'Flagship ERP · GitHub',
     metrics: ['2-Repo Architecture', 'RBAC + JWT Guards', 'PostgreSQL + TypeORM'],
+    problem:
+      'Operational teams were tracking multi-stage orders, staff permissions, and inventory updates across disconnected spreadsheets, leading to inconsistent state and unauthorized edits.',
+    solution:
+      'Enforced relational integrity with normalized TypeORM/PostgreSQL schemas and transactional mutations, guarded every NestJS endpoint with JWT + role-based guards (RBAC), and kept frontend Kanban state synchronized via typed API contracts.',
     highlights: [
       'Built modular NestJS services and normalized PostgreSQL schemas with TypeORM for orders, staff, and audit trails',
       'Implemented role-based access control (RBAC) so admins, managers, and operators only see authorized workflows',
@@ -118,6 +124,10 @@ export const PROJECTS: Project[] = [
     accentColor: '#3A4A3E',
     badge: 'Live on Render',
     metrics: ['Live on Render', 'Dynamic Cart State', 'Mobile-First Checkout'],
+    problem:
+      'Customers ordering food on mobile faced slow multi-page menus and cart totals that drifted when quantities or item options changed mid-session.',
+    solution:
+      'Centralized cart line-items and pricing derivation in deterministic TypeScript state so additions, removals, and totals stay consistent without redundant recalculations, paired with a single-flow mobile checkout deployed on Render.',
     highlights: [
       'Engineered fast category filtering, item quantity controls, and instant cart calculations in TypeScript',
       'Designed a mobile-first ordering flow tuned for quick thumb navigation and clear delivery summaries',
@@ -144,6 +154,10 @@ export const PROJECTS: Project[] = [
     accentColor: '#C85A32',
     badge: 'Live Full-Stack',
     metrics: ['Live on Vercel', 'Frontend + Node API', 'Online Table Bookings'],
+    problem:
+      'Restaurant staff handled table reservations manually by phone while menu prices and dish availability changed frequently, causing booking mix-ups during peak hours.',
+    solution:
+      'Separated the Next.js + GSAP storefront from a dedicated Node.js REST API with schema-validated reservation payloads, ensuring menu updates reflect immediately and bookings are persisted reliably.',
     highlights: [
       'Decoupled Next.js frontend and dedicated Node.js REST API for dynamic menu items and reservation requests',
       'Structured traditional Ethiopian dish categories with clear pricing and fast mobile browsing',
@@ -172,6 +186,10 @@ export const PROJECTS: Project[] = [
     accentColor: '#C85A32',
     badge: '2 Live Websites',
     metrics: ['2 Live Vercel Sites', 'GSAP + Lenis Motion', 'Server-Rendered Next.js'],
+    problem:
+      'Heavy architectural photography and scroll animations on construction sites often cause layout shift, janky mobile scrolling, and slow first paint.',
+    solution:
+      'Built both Admas and Zema on server-rendered Next.js App Router with GPU-composited GSAP timelines, scoped Lenis inertia scroll cleanup, and structured inquiry flows tuned for fast mobile rendering on Vercel.',
     highlights: [
       'Shipped Admas Construction PLC (commercial buildings & civil roads) and Zema Construction PLC (structural & architectural builds) live on Vercel',
       'Paired Lenis smooth inertia scrolling with GSAP scroll-triggered timelines while keeping mobile performance responsive',
@@ -198,6 +216,10 @@ export const PROJECTS: Project[] = [
     accentColor: '#C85A32',
     badge: '3-Repo System · GitHub',
     metrics: ['Go Core Engine', 'Python Analytics', 'Conflict Validation'],
+    problem:
+      'Validating overlapping shift windows, rest rules, and attendance logs across large staff rosters creates bottlenecks and race conditions under concurrent schedule edits.',
+    solution:
+      'Isolated shift conflict validation inside a concurrent Go service using worker goroutines for predictable low-latency checks, offloaded attendance aggregation to Python workers, and kept the TypeScript UI stateless against validated backend responses.',
     highlights: [
       'Built a concurrent Go shift validator to check overlapping assignments and scheduling rules with low latency',
       'Wrote Python backend services to aggregate attendance logs and generate structured workforce summaries',
@@ -223,6 +245,10 @@ export const PROJECTS: Project[] = [
     accentColor: '#C85A32',
     badge: 'Full-Stack · GitHub',
     metrics: ['Storefront + Admin', 'JWT Auth & Cart', 'MongoDB Catalog'],
+    problem:
+      'Online stores need consistent inventory counts, authenticated checkout sessions, and immediate catalog updates between customer browsing and admin stock edits.',
+    solution:
+      'Structured Express REST endpoints with JWT route protection, validated stock availability during order creation in MongoDB, and kept customer cart state decoupled from admin inventory mutations.',
     highlights: [
       'Built category browsing, search filtering, product detail views, and shopping cart state in React',
       'Implemented Express REST endpoints with JWT authentication for customer accounts and order checkout',
@@ -249,6 +275,10 @@ export const PROJECTS: Project[] = [
     accentColor: '#1E1B18',
     badge: '2-Repo System · GitHub',
     metrics: ['Patient Profiles', 'Appointment Booking', '2-Repo Full-Stack'],
+    problem:
+      'Front-desk clinic workflows relying on paper logs make it difficult to prevent double-booked doctor slots or look up patient visit history quickly.',
+    solution:
+      'Built a decoupled Node.js REST API backing a clean React dashboard so patient records, visit histories, and doctor time slots validate against a single source of truth before confirming appointments.',
     highlights: [
       'Replaced paper intake logs with structured patient profiles and searchable clinic visit history',
       'Built doctor appointment booking endpoints that keep daily clinic timetables clear and conflict-free',
@@ -267,50 +297,46 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     title: 'Frontend Engineering',
     icon: 'Layout',
     skills: [
-      { name: 'React.js', level: 'Core' },
-      { name: 'Next.js (App Router / SSR)', level: 'Core' },
-      { name: 'TypeScript', level: 'Core' },
-      { name: 'JavaScript (ES6+)', level: 'Core' },
-      { name: 'Tailwind CSS & Modern CSS', level: 'Core' },
-      { name: 'GSAP & Lenis Smooth Scroll', level: 'Core' },
-      { name: 'Responsive & Accessible UX', level: 'Core' },
+      { name: 'Next.js (App Router / SSR)', level: 'Primary', context: 'Daily at Matrix Tech & live client builds' },
+      { name: 'React.js', level: 'Primary', context: 'Production ERP & SaaS UIs' },
+      { name: 'TypeScript', level: 'Primary', context: 'End-to-end typed contracts' },
+      { name: 'Tailwind CSS & Modern CSS', level: 'Proficient', context: 'Responsive design systems' },
+      { name: 'GSAP & Lenis Motion', level: 'Proficient', context: 'Admas, Zema & portfolio motion' },
+      { name: 'JavaScript (ES6+)', level: 'Primary', context: 'Full-stack browser & Node' },
     ],
   },
   {
     title: 'Backend & Systems',
     icon: 'Server',
     skills: [
-      { name: 'Node.js & Express.js', level: 'Core' },
-      { name: 'Go (Golang)', level: 'Core' },
-      { name: 'NestJS & TypeORM', level: 'Core' },
-      { name: 'Python', level: 'Core' },
-      { name: 'RESTful API Architecture', level: 'Core' },
-      { name: 'Microservices & API Gateways', level: 'Core' },
-      { name: 'JWT, OAuth & Auth Security', level: 'Core' },
+      { name: 'Node.js & Express.js', level: 'Primary', context: 'Daily production REST APIs' },
+      { name: 'NestJS & TypeORM', level: 'Primary', context: 'Matrix ERP & SuperERP modules' },
+      { name: 'JWT, RBAC & Auth Security', level: 'Primary', context: 'Role-guarded enterprise workflows' },
+      { name: 'Go (Golang)', level: 'Proficient', context: 'Advanced Workforce concurrency engine' },
+      { name: 'Python', level: 'Working', context: 'ALX backend & analytics workers' },
+      { name: 'Microservices & API Design', level: 'Proficient', context: 'Decoupled multi-repo systems' },
     ],
   },
   {
     title: 'Databases & Storage',
     icon: 'Database',
     skills: [
-      { name: 'PostgreSQL', level: 'Core' },
-      { name: 'MongoDB & Mongoose', level: 'Core' },
-      { name: 'MySQL', level: 'Core' },
-      { name: 'Redis (Cache & Pub/Sub)', level: 'Core' },
-      { name: 'Database Schema Design', level: 'Core' },
-      { name: 'TypeORM & ORMs', level: 'Core' },
+      { name: 'PostgreSQL', level: 'Primary', context: 'Matrix ERP & SuperERP relational schemas' },
+      { name: 'Database Schema & Query Tuning', level: 'Primary', context: 'Indexed joins & data integrity' },
+      { name: 'MongoDB & Mongoose', level: 'Proficient', context: 'E-Commerce & ALX file services' },
+      { name: 'Redis (Cache & Pub/Sub)', level: 'Proficient', context: 'ALX caching & session pipelines' },
+      { name: 'MySQL', level: 'Working', context: 'University & relational coursework' },
     ],
   },
   {
     title: 'DevOps & Tooling',
     icon: 'Terminal',
     skills: [
-      { name: 'Git & GitHub Workflow', level: 'Core' },
-      { name: 'Linux & Bash Shell', level: 'Core' },
-      { name: 'Vercel, Render & Cloud Deployment', level: 'Core' },
-      { name: 'Bull Queues & Background Jobs', level: 'Core' },
-      { name: 'Postman & API Testing', level: 'Core' },
-      { name: 'CI/CD Foundations', level: 'Core' },
+      { name: 'Git & GitHub Workflow', level: 'Primary', context: 'PR reviews & multi-repo delivery' },
+      { name: 'Vercel & Render Deployments', level: 'Primary', context: '4 live production websites & apps' },
+      { name: 'Linux & Bash Shell', level: 'Proficient', context: 'ALX systems specialization' },
+      { name: 'Bull Queues & Background Jobs', level: 'Proficient', context: 'ALX async worker architecture' },
+      { name: 'Docker & CI/CD Basics', level: 'Working', context: 'Containerized local & staging setups' },
     ],
   },
 ];
